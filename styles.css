@@ -1,0 +1,234 @@
+@import url(https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;800;900&display=swap);
+
+* {
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: #0a0a0a;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+    line-height: 1.6;
+}
+
+.dark-gradient {
+    background: linear-gradient(180deg, #0a0a0a 0%, #1a1a1a 100%);
+}
+
+.card-hover {
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #1db954 0%, #1ed760 100%);
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 14px 0 rgba(29, 185, 84, 0.3);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #1ed760 0%, #1fdf64 100%);
+    box-shadow: 0 6px 20px rgba(29, 185, 84, 0.4);
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background: #262626;
+    border: 1px solid #404040;
+    transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+    background: #333333;
+    border-color: #525252;
+}
+
+.btn-danger {
+    background: #e50914;
+    transition: all 0.2s ease;
+}
+
+.btn-danger:hover {
+    background: #f40612;
+    transform: translateY(-1px);
+}
+
+.input-focus {
+    transition: all 0.2s ease;
+    background: #1a1a1a;
+    border: 2px solid #262626;
+}
+
+.input-focus:focus {
+    outline: none;
+    border-color: #1db954;
+    background: #0a0a0a;
+    box-shadow: 0 0 0 3px rgba(29, 185, 84, 0.1);
+}
+
+.person-card {
+    background: #1a1a1a;
+    border: 1px solid #262626;
+    transition: all 0.2s ease;
+}
+
+.person-card:hover {
+    background: #1f1f1f;
+    border-color: #404040;
+    transform: translateY(-1px);
+}
+
+.fade-in {
+    animation: fadeInUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.header-blur {
+    backdrop-filter: blur(20px);
+    background: rgba(10, 10, 10, 0.9);
+    border-bottom: 1px solid #262626;
+}
+
+.section-container {
+    background: #111111;
+    border: 1px solid #262626;
+}
+
+.empty-state {
+    background: #0f0f0f;
+    border: 2px dashed #262626;
+}
+
+.hero-text {
+    background: linear-gradient(135deg, #ffffff 0%, #a1a1a1 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.accent-text {
+    color: #1db954;
+}
+
+.remove-btn {
+    opacity: 0;
+    transition: all 0.2s ease;
+}
+
+.person-card:hover .remove-btn {
+    opacity: 1;
+}
+
+.item-division-card {
+    background: #1a1a1a;
+    border: 1px solid #262626;
+    transition: all 0.2s ease;
+}
+
+.item-division-card:hover {
+    background: #1f1f1f;
+    border-color: #404040;
+}
+
+.person-checkbox {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #404040;
+    border-radius: 4px;
+    background: #1a1a1a;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.person-checkbox:checked {
+    background: #1db954;
+    border-color: #1db954;
+}
+
+.person-checkbox:checked::after {
+    content: '✓';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.person-checkbox:hover {
+    border-color: #1db954;
+}
+
+.division-person-card {
+    background: #1a1a1a;
+    border: 1px solid #262626;
+    transition: all 0.2s ease;
+}
+
+.division-person-card.selected {
+    border-color: #1db954;
+    background: rgba(29, 185, 84, 0.1);
+}
+
+.division-person-card:hover {
+    border-color: #404040;
+}
+
+.summary-person-card {
+    background: #1a1a1a;
+    border: 1px solid #262626;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.all-selected {
+    background: rgba(29, 185, 84, 0.1);
+    border-color: #1db954;
+}
+
+@media (max-width: 640px) {
+    .remove-btn {
+        opacity: 1;
+    }
+}
+
+.tip-btn {
+    transition: all 0.2s ease;
+}
+
+.tip-btn.active {
+    background: #1db954;
+    color: #000;
+    font-weight: 600;
+}
+
+.tip-btn:hover {
+    background: #333333;
+    border-color: #525252;
+}
+
+.tip-btn.active:hover {
+    background: #1ed760;
+}

@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traz a conta!</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="text-white">
+    <main class="min-h-screen">
+        <!-- Header minimalista estilo Spotify -->
+        <header class="header-blur fixed top-0 left-0 right-0 z-50 px-6 py-4">
+            <div class="max-w-7xl mx-auto flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div
+                        class="w-8 h-8 bg-gradient-to-br from-green-400 to-green-600 rounded-full flex items-center justify-center">
+                        <span class="text-white text-sm font-bold">$</span>
+                    </div>
+                    <h1 class="text-xl font-bold text-white">Traz a Conta</h1>
+                </div>
+                <div class="hidden sm:flex items-center space-x-2 text-sm text-gray-400">
+                    <span>made by Hebert</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Tela de Introdução -->
+        <div class="flex items-center justify-center min-h-screen px-4 pt-20" id="intro--container">
+            <div class="max-w-2xl text-center fade-in">
+                <div class="mb-8">
+                    <div
+                        class="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-green-400 to-green-600 rounded-full mb-6">
+                        <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z">
+                            </path>
+                        </svg>
+                    </div>
+                    <h1 class="hero-text text-5xl md:text-6xl font-bold mb-6 leading-tight">
+                        Garçom, traz a conta,
+                        <br>
+                        <span class="accent-text">Por favor!</span>
+                    </h1>
+                    <p class="text-xl text-gray-400 mb-8 leading-relaxed max-w-lg mx-auto">
+                        É pra já, mas antes vamos calcular quanto cada um vai pagar!
+                    </p>
+                </div>
+
+                <div class="space-y-4">
+                    <button
+                        class="btn-primary text-black font-semibold py-4 px-8 rounded-full text-lg w-full sm:w-auto inline-flex items-center justify-center space-x-2"
+                        onclick="goToConfig()">
+                        <span>Começar agora</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tela de Configuração (Adicionar Pessoas) -->
+        <div id="configuration--container" class="hidden min-h-screen pt-24 pb-8">
+            <div class="max-w-4xl mx-auto px-4">
+                <!-- Seção principal -->
+                <div class="section-container rounded-2xl p-6 md:p-8 mb-6 fade-in">
+                    <div class="mb-8">
+                        <h2 class="text-3xl font-bold text-white mb-2">Adicionar pessoas</h2>
+                        <p class="text-gray-400">Quem vai dividir a conta hoje?</p>
+                    </div>
+
+                    <!-- Input para adicionar pessoa -->
+                    <div class="flex flex-col sm:flex-row gap-3 mb-8">
+                        <div class="flex-1">
+                            <input type="text" id="person-name" placeholder="Digite o nome..."
+                                class="input-focus w-full px-4 py-3 rounded-xl text-white placeholder-gray-500 text-lg"
+                                onkeypress="handleEnterKey(event)" maxlength="30">
+                        </div>
+                        <button onclick="addPerson()"
+                            class="btn-primary text-black font-semibold px-6 py-3 rounded-xl flex items-center justify-center space-x-2 min-w-[140px]">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                            </svg>
+                            <span>Adicionar</span>
+                        </button>
+                    </div>
+
+                    <!-- Lista de pessoas -->
+                    <div class="mb-8">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-semibold text-white">Pessoas na mesa</h3>
+                            <span id="people-count" class="text-sm text-gray-400">0 pessoas</span>
+                        </div>
+
+                        <div id="people-list" class="space-y-3">
+                            <!-- Pessoas serão adicionadas aqui -->
+                        </div>
+                    </div>
+
+                    <!-- Botões de ação -->
+                    <div id="action-buttons"
+                        class="hidden flex flex-col sm:flex-row gap-3 pt-6 border-t border-gray-800">
+                        <button onclick="clearAllPeople()"
+                            class="btn-secondary text-white font-medium py-3 px-6 rounded-xl flex items-center justify-center space-x-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16">
+                                </path>
+                            </svg>
+                            <span>Limpar tudo</span>
+                        </button>
+                        <button onclick="proceedToItems()"
+                            class="btn-primary text-black font-semibold py-3 px-8 rounded-xl flex items-center justify-center space-x-2 flex-1 sm:flex-none">
+                            <span>Continuar</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dica -->
+                <div class="text-center">
+                    <p class="text-gray-500 text-sm flex items-center justify-center space-x-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span>Adicione todas as pessoas antes de continuar</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tela de Confirmação -->
+        <div id="confirmation--container" class="hidden min-h-screen pt-24 pb-8">
+            <div class="max-w-4xl mx-auto px-4">
+                <div class="section-container rounded-2xl p-6 md:p-8 mb-6 fade-in">
+                    <div class="mb-8">
+                        <h2 class="text-3xl font-bold text-white mb-2">Confirmar participantes</h2>
+                        <p class="text-gray-400">Essas pessoas vão dividir a conta</p>
+                    </div>
+
+                    <!-- Lista de confirmação -->
+                    <div class="bg-green-500/10 border border-green-500/20 rounded-xl p-6 mb-8">
+                        <div class="flex items-center space-x-3 mb-4">
+                            <div class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center">
+                                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-semibold text-green-400" id="confirmation-title"></h3>
+                        </div>
+                        <div id="confirmation-list" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+                            <!-- Lista de pessoas será inserida aqui -->
+                        </div>
+                    </div>
+
+                    <!-- Botões de ação -->
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <button onclick="goBackToPeople()"
+                            class="btn-secondary text-white font-medium py-3 px-6 rounded-xl flex items-center justify-center space-x-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                            </svg>
+                            <span>Voltar</span>
+                        </button>
+                        <button onclick="goToItems()"
+                            class="btn-primary text-black font-semibold py-3 px-8 rounded-xl flex items-center justify-center space-x-2 flex-1 sm:flex-none">
+                            <span>Adicionar itens</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tela de Itens -->
+        <div id="items--container" class="hidden min-h-screen pt-24 pb-8">
+            <div class="max-w-6xl mx-auto px-4">
+                <!-- Seção principal -->
+                <div class="section-container rounded-2xl p-6 md:p-8 mb-6 fade-in">
+                    <div class="mb-8">
+                        <h2 class="text-3xl font-bold text-white mb-2">Adicionar itens</h2>
+                        <p class="text-gray-400">Digite os itens da conta para calcular o valor total</p>
+                    </div>
+
+                    <!-- Formulário para adicionar item -->
+                    <div class="bg-gray-900/50 rounded-xl p-6 mb-8 border border-gray-800">
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
+                            <div class="md:col-span-2">
+                                <label class="block text-sm font-medium text-gray-400 mb-2">Nome do item</label>
+                                <input type="text" id="item-name" placeholder="Ex: Hambúrguer, Cerveja..."
+                                    class="input-focus w-full px-4 py-3 rounded-xl text-white placeholder-gray-500"
+                                    maxlength="50">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-400 mb-2">Preço unitário</label>
+                                <div class="relative">
+                                    <span
+                                        class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500">R$</span>
+                                    <input type="number" id="item-price" placeholder="0,00" step="0.01" min="0"
+                                        class="input-focus w-full pl-10 pr-4 py-3 rounded-xl text-white placeholder-gray-500">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-400 mb-2">Quantidade</label>
+                                <input type="number" id="item-quantity" placeholder="1" min="1" value="1"
+                                    class="input-focus w-full px-4 py-3 rounded-xl text-white placeholder-gray-500">
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between">
+                            <div class="text-lg">
+                                <span class="text-gray-400">Subtotal: </span>
+                                <span class="text-white font-semibold" id="item-subtotal">R$ 0,00</span>
+                            </div>
+                            <button onclick="addItem()"
+                                class="btn-primary text-black font-semibold px-6 py-3 rounded-xl flex items-center space-x-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                                </svg>
+                                <span>Adicionar</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Lista de itens -->
+                    <div class="mb-8">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-xl font-semibold text-white">Itens da conta</h3>
+                            <div class="text-right">
+                                <p class="text-sm text-gray-400">Total geral</p>
+                                <p class="text-2xl font-bold text-green-400" id="total-amount">R$ 0,00</p>
+                            </div>
+                        </div>
+
+                        <div id="items-list" class="space-y-3">
+                            <!-- Itens serão adicionados aqui -->
+                        </div>
+                    </div>
+
+                    <!-- Botões de ação -->
+                    <div id="items-action-buttons"
+                        class="hidden flex flex-col sm:flex-row gap-3 pt-6 border-t border-gray-800">
+                        <button onclick="clearAllItems()"
+                            class="btn-secondary text-white font-medium py-3 px-6 rounded-xl flex items-center justify-center space-x-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16">
+                                </path>
+                            </svg>
+                            <span>Limpar itens</span>
+                        </button>
+                        <button onclick="proceedToSplit()"
+                            class="btn-primary text-black font-semibold py-3 px-8 rounded-xl flex items-center justify-center space-x-2 flex-1 sm:flex-none">
+                            <span>Dividir conta</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="division-type--container" class="hidden min-h-screen pt-24 pb-8">
+            <div class="max-w-4xl mx-auto px-4">
+                <div class="section-container rounded-2xl p-6 md:p-8 mb-6 fade-in">
+                    <div class="mb-8">
+                        <h2 class="text-3xl font-bold text-white mb-2">Como dividir a conta?</h2>
+                        <p class="text-gray-400">Escolha a forma de divisão que preferir</p>
+                    </div>
+
+                    <!-- Seção de Gorjeta/Taxa de Serviço -->
+                    <div class="bg-gray-800 rounded-xl p-6 mb-8">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-semibold text-white">Gorjeta / Taxa de Serviço</h3>
+                            <label class="flex items-center space-x-2">
+                                <input type="checkbox" id="tip-toggle" class="person-checkbox"
+                                    onchange="toggleTipSection()">
+                                <span class="text-gray-400 text-sm">Adicionar</span>
+                            </label>
+                        </div>
+
+                        <div id="tip-section" class="hidden">
+                            <!-- Opções de gorjeta rápida -->
+                            <div class="mb-4">
+                                <p class="text-sm text-gray-400 mb-3">Opções rápidas:</p>
+                                <div class="grid grid-cols-4 gap-2">
+                                    <button onclick="setTipPercentage(10)"
+                                        class="tip-btn btn-secondary text-white font-medium py-2 px-3 rounded-lg text-sm">10%</button>
+                                    <button onclick="setTipPercentage(15)"
+                                        class="tip-btn btn-secondary text-white font-medium py-2 px-3 rounded-lg text-sm">15%</button>
+                                    <button onclick="setTipPercentage(20)"
+                                        class="tip-btn btn-secondary text-white font-medium py-2 px-3 rounded-lg text-sm">20%</button>
+                                    <button onclick="setTipPercentage(25)"
+                                        class="tip-btn btn-secondary text-white font-medium py-2 px-3 rounded-lg text-sm">25%</button>
+                                </div>
+                            </div>
+
+                            <!-- Entrada personalizada -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-400 mb-2">Percentual (%)</label>
+                                    <input type="number" id="tip-percentage" placeholder="0" min="0" max="100"
+                                        step="0.1"
+                                        class="input-focus w-full px-4 py-3 rounded-xl text-white placeholder-gray-500"
+                                        oninput="calculateTipFromPercentage()" onchange="updateTipButtons()">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-400 mb-2">Valor fixo (R$)</label>
+                                    <div class="relative">
+                                        <span
+                                            class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500">R$</span>
+                                        <input type="number" id="tip-amount" placeholder="0,00" min="0" step="0.01"
+                                            class="input-focus w-full pl-10 pr-4 py-3 rounded-xl text-white placeholder-gray-500"
+                                            oninput="calculateTipFromAmount()">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Resumo da gorjeta -->
+                            <div class="mt-4 p-4 bg-gray-900/50 rounded-lg">
+                                <div class="flex justify-between items-center text-sm mb-2">
+                                    <span class="text-gray-400">Subtotal dos itens:</span>
+                                    <span class="text-white" id="tip-subtotal">R$ 0,00</span>
+                                </div>
+                                <div class="flex justify-between items-center text-sm mb-2">
+                                    <span class="text-gray-400">Gorjeta/Taxa:</span>
+                                    <span class="text-green-400 font-medium" id="tip-value">R$ 0,00</span>
+                                </div>
+                                <div class="border-t border-gray-700 pt-2">
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-white font-medium">Total com gorjeta:</span>
+                                        <span class="text-green-400 font-bold text-lg" id="tip-total">R$ 0,00</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Opções de divisão -->
+                    <div class="grid md:grid-cols-2 gap-6 mb-8">
+                        <!-- Divisão Igual -->
+                        <div class="person-card rounded-xl p-6 cursor-pointer" onclick="selectDivisionType('equal')">
+                            <div class="text-center">
+                                <div
+                                    class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M12 4.354a8 8 0 000 15.292V15.5a4 4 0 000-7v-4.146z M15 12.25A2.25 2.25 0 1112.75 15 2.25 2.25 0 0115 12.25z">
+                                        </path>
+                                    </svg>
+                                </div>
+                                <h3 class="text-xl font-semibold text-white mb-2">Divisão Igual</h3>
+                                <p class="text-gray-400 mb-4">Todos pagam o mesmo valor</p>
+                                <div class="text-sm text-green-400 font-medium">
+                                    <span id="equal-amount">R$ 0,00</span> por pessoa
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Divisão Personalizada -->
+                        <div class="person-card rounded-xl p-6 cursor-pointer" onclick="selectDivisionType('custom')">
+                            <div class="text-center">
+                                <div
+                                    class="w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                </div>
+                                <h3 class="text-xl font-semibold text-white mb-2">Divisão Personalizada</h3>
+                                <p class="text-gray-400 mb-4">Cada pessoa escolhe seus itens</p>
+                                <div class="text-sm text-purple-400 font-medium">
+                                    Mais controle e precisão
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Resumo da conta -->
+                    <div class="bg-gray-800 rounded-xl p-4 mb-8">
+                        <h4 class="font-semibold text-white mb-3">Resumo da conta:</h4>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-400">Total geral:</span>
+                            <span class="font-bold text-green-400" id="division-total">R$ 0,00</span>
+                        </div>
+                        <div class="flex justify-between items-center mt-2">
+                            <span class="text-gray-400">Pessoas:</span>
+                            <span class="text-white" id="division-people-count">0</span>
+                        </div>
+                    </div>
+
+                    <!-- Botão voltar -->
+                    <div class="flex justify-start">
+                        <button onclick="goBackToItems()"
+                            class="btn-secondary text-white font-medium py-3 px-6 rounded-xl flex items-center justify-center space-x-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                            </svg>
+                            <span>Voltar</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tela de Divisão Personalizada -->
+        <div id="custom-division--container" class="hidden min-h-screen pt-24 pb-8">
+            <div class="max-w-6xl mx-auto px-4">
+                <div class="section-container rounded-2xl p-6 md:p-8 mb-6 fade-in">
+                    <div class="mb-8">
+                        <h2 class="text-3xl font-bold text-white mb-2">Divisão personalizada</h2>
+                        <p class="text-gray-400">Selecione quais itens cada pessoa vai pagar</p>
+                    </div>
+
+                    <!-- Progresso -->
+                    <div class="bg-gray-800 rounded-xl p-4 mb-8">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-gray-400">Progresso da divisão</span>
+                            <span class="text-white" id="division-progress">0 / 0 itens divididos</span>
+                        </div>
+                        <div class="w-full bg-gray-700 rounded-full h-2">
+                            <div class="bg-green-500 h-2 rounded-full transition-all duration-300" id="progress-bar"
+                                style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Lista de itens para divisão -->
+                    <div id="custom-division-list" class="space-y-6">
+                        <!-- Itens para divisão serão inseridos aqui -->
+                    </div>
+
+                    <!-- Resumo dos valores -->
+                    <div class="bg-gray-800 rounded-xl p-6 mt-8 mb-8">
+                        <h4 class="font-semibold text-white mb-4">Resumo por pessoa:</h4>
+                        <div id="custom-summary" class="grid gap-3">
+                            <!-- Resumo será inserido aqui -->
+                        </div>
+                    </div>
+
+                    <!-- Botões de ação -->
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <button onclick="goBackToDivisionType()"
+                            class="btn-secondary text-white font-medium py-3 px-6 rounded-xl flex items-center justify-center space-x-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                            </svg>
+                            <span>Voltar</span>
+                        </button>
+                        <button onclick="finishCustomDivision()" id="finish-custom-btn" disabled
+                            class="btn-primary text-black font-semibold py-3 px-8 rounded-xl flex items-center justify-center space-x-2 flex-1 sm:flex-none opacity-50">
+                            <span>Finalizar divisão</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M5 13l4 4L19 7"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tela de Resultado -->
+        <div id="result--container" class="hidden min-h-screen pt-24 pb-8">
+            <div class="max-w-4xl mx-auto px-4">
+                <div class="section-container rounded-2xl p-6 md:p-8 mb-6 fade-in">
+                    <div class="mb-8 text-center">
+                        <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M5 13l4 4L19 7"></path>
+                            </svg>
+                        </div>
+                        <h2 class="text-3xl font-bold text-white mb-2">Conta dividida!</h2>
+                        <p class="text-gray-400">Valor que cada pessoa deve pagar</p>
+                    </div>
+
+                    <div id="split-result" class="space-y-4 mb-8">
+                        <!-- Resultado da divisão será exibido aqui -->
+                    </div>
+
+                    <div class="text-center pt-6 border-t border-gray-800">
+                        <button onclick="startOver()"
+                            class="btn-primary text-black font-semibold py-3 px-8 rounded-xl flex items-center justify-center space-x-2 mx-auto">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15">
+                                </path>
+                            </svg>
+                            <span>Nova divisão</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="scripts.js"></script>
+</body>
+
+</html>
